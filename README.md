@@ -1,2 +1,2 @@
 # jazz-markov
-Jazz composition with Markoc Chain
+Jazz composition with Markov Chain
