@@ -1,42 +1,61 @@
+import json
 import mido
-from collections import defaultdict
-import random
 
-def extract_notes(midi_file):
-    notes = []
+DRUM_CHANNEL = 9  # General MIDI percussion channel (channel 10, 0-indexed)
+
+
+def extract_notes(midi_file, include_drums=False):
+    """Read a MIDI file and return its notes as a list of dicts sorted by onset.
+
+    Each note: pitch (MIDI number), start / duration in ticks and in beats,
+    velocity, track index and channel.
+    """
     mid = mido.MidiFile(midi_file)
-    for msg in mid:
-        # We only care about note_on events with velocity > 0
-        if msg.type == 'note_on' and msg.velocity > 0:
-            notes.append(msg.note)
+    tpb = mid.ticks_per_beat
+    notes = []
+
+    for track_idx, track in enumerate(mid.tracks):
+        tick = 0
+        active = {}  # (channel, pitch) -> list of (start_tick, velocity), handles overlapping repeats
+        for msg in track:
+            tick += msg.time  # msg.time is a delta in ticks when iterating a track
+            if msg.type not in ('note_on', 'note_off'):
+                continue
+            if msg.channel == DRUM_CHANNEL and not include_drums:
+                continue
+            key = (msg.channel, msg.note)
+            if msg.type == 'note_on' and msg.velocity > 0:
+                active.setdefault(key, []).append((tick, msg.velocity))
+            elif active.get(key):  # note_off, or note_on with velocity 0
+                start, velocity = active[key].pop(0)
+                notes.append(_make_note(msg.note, start, tick, velocity, track_idx, msg.channel, tpb))
+
+        # Close any notes left hanging at the end of the track
+        for (channel, pitch), starts in active.items():
+            for start, velocity in starts:
+                notes.append(_make_note(pitch, start, tick, velocity, track_idx, channel, tpb))
+
+    notes.sort(key=lambda n: (n['start_tick'], n['pitch']))
     return notes
 
-def build_markov_chain(note_sequence):
-    chain = defaultdict(list)
-    for i in range(len(note_sequence) - 1):
-        current_note = note_sequence[i]
-        next_note = note_sequence[i+1]
-        chain[current_note].append(next_note)
-    return chain
 
-def generate_music(chain, length=50):
-    current_note = random.choice(list(chain.keys()))
-    melody = [current_note]
-    
-    for _ in range(length):
-        next_notes = chain.get(current_note)
-        if not next_notes: break
-        current_note = random.choice(next_notes)
-        melody.append(current_note)
-    return melody
+def _make_note(pitch, start, end, velocity, track, channel, tpb):
+    return {
+        'pitch': pitch,
+        'start_tick': start,
+        'duration_tick': end - start,
+        'start_beat': round(start / tpb, 4),
+        'duration_beat': round((end - start) / tpb, 4),
+        'velocity': velocity,
+        'track': track,
+        'channel': channel,
+    }
 
-def save_midi(note_sequence, filename="output.mid"):
-    mid = mido.MidiFile()
-    track = mido.MidiTrack()
-    mid.tracks.append(track)
-    
-    for note in note_sequence:
-        track.append(mido.Message('note_on', note=note, velocity=64, time=120))
-        track.append(mido.Message('note_off', note=note, velocity=64, time=120))
-    
-    mid.save(filename)
+
+def process_midi(midi_file, output_json=None, include_drums=False):
+    """Extract the note sequence from a MIDI file, optionally saving it as JSON."""
+    notes = extract_notes(midi_file, include_drums=include_drums)
+    if output_json:
+        with open(output_json, 'w') as f:
+            json.dump(notes, f, indent=2)
+    return notes
