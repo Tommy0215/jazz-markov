@@ -1,5 +1,7 @@
 # Copy-righted
 corpus/
+# Note data extracted from the corpus (derived from copyrighted material)
+*.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
