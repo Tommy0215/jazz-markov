@@ -24,5 +24,8 @@ Although there are many other models that are suitable for music generations (e.
 ### remove the start tick
 - the tick is effectively a continuous variable here, hence not useful in identifying the note object
 
+### train the markov chain model
+- Only an experimentally, too see whether my code works
+
 
 
