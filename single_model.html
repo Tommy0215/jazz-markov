@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-chain Markov model · 2 of a Kind · lead</title><style>
+:root { --bg:#fafaf8; --fg:#1f2328; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background:var(--bg); color:var(--fg); }
+main { max-width:900px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:20px; margin:40px 0 0; }
+h3 { font-size:16px; margin:24px 0 4px; }
+.meta, .hint { color:var(--muted); margin:2px 0 10px; } .hint { font-size:13px; }
+.legend span { margin-right:10px; }
+input { width:100%; padding:9px 12px; font-size:15px; border:1px solid var(--line);
+        border-radius:8px; margin:16px 0 0; background:#fff; }
+table { border-collapse:collapse; width:100%; margin:6px 0 10px; }
+th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; padding:4px 8px;
+     border-bottom:1px solid var(--line); }
+td { padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+td.num { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; width:60px; }
+.sound { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-weight:600;
+         padding:1px 6px; border-radius:4px; margin-right:8px; }
+.note { background:#e0ecff; } .chord { background:#efe5ff; } .rest { background:#eceff1; color:#555; }
+p.note { background:#fff7e6; padding:6px 10px; border-radius:6px; font-size:13px; }
+.dur { color:var(--muted); font-size:13px; }
+.bar { display:inline-block; width:160px; height:8px; background:var(--line); border-radius:4px;
+       vertical-align:middle; margin-right:8px; overflow:hidden; }
+.bar div { height:100%; background:var(--accent); }
+.pct { font-variant-numeric:tabular-nums; font-size:13px; }
+details.row { border:1px solid var(--line); border-radius:8px; background:#fff; margin:6px 0;
+              padding:6px 12px; }
+details.row summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:4px; }
+details.row summary::-webkit-details-marker { display:none; }
+.count, .nnext { color:var(--muted); font-size:13px; } .count { margin-left:auto; }
+.nnext { margin-left:12px; min-width:90px; text-align:right; }
+</style></head>
+<body><main>
+<h1>Single-chain Markov model · 2 of a Kind · lead</h1>
+<p class="meta">State = (sound, duration). Click a state to see its row of the transition matrix.</p>
+<p class="legend"><span class="sound note">single note</span><span class="sound chord">chord</span>
+<span class="sound rest">rest</span></p>
+<input id="q" placeholder="Filter states, e.g. C4, chord, rest, 1/2">
+<section><h2>Lead</h2>
+<p class="meta">786 events · 116 states · transition matrix 116 × 116</p>
+<h3>Initial vector</h3><p class="hint">Probability that a piece starts in each state (all other states: 0).</p><table class="init"><tr><th>State</th><th>Probability</th></tr>
+<tr><td><span class="sound chord">F3 B3 E4 B4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td></tr>
+</table>
+<h3>Transition matrix</h3><p class="hint">Each block is one row of the matrix: from that state, the probability of each next state. States are sorted by how often they occur; zero entries are omitted.</p>
+<details class="row" data-search="rest 1/4 rest"><summary><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 257×</span><span class="nnext">58 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:8.9%"></div></div><span class="pct">8.9%</span></td><td class="num">23</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:8.6%"></div></div><span class="pct">8.6%</span></td><td class="num">22</td></tr>
+<tr><td><span class="sound note">Ab4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:6.2%"></div></div><span class="pct">6.2%</span></td><td class="num">16</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:5.4%"></div></div><span class="pct">5.4%</span></td><td class="num">14</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:5.1%"></div></div><span class="pct">5.1%</span></td><td class="num">13</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:3.9%"></div></div><span class="pct">3.9%</span></td><td class="num">10</td></tr>
+<tr><td><span class="sound note">Eb4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:3.9%"></div></div><span class="pct">3.9%</span></td><td class="num">10</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:3.9%"></div></div><span class="pct">3.9%</span></td><td class="num">10</td></tr>
+<tr><td><span class="sound note">Bb4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:2.7%"></div></div><span class="pct">2.7%</span></td><td class="num">7</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:2.7%"></div></div><span class="pct">2.7%</span></td><td class="num">7</td></tr>
+<tr><td><span class="sound note">B4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:2.3%"></div></div><span class="pct">2.3%</span></td><td class="num">6</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:2.3%"></div></div><span class="pct">2.3%</span></td><td class="num">6</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:2.3%"></div></div><span class="pct">2.3%</span></td><td class="num">6</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:1.9%"></div></div><span class="pct">1.9%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:1.9%"></div></div><span class="pct">1.9%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound chord">E3 Bb3 C#4 G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:1.9%"></div></div><span class="pct">1.9%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound chord">F3 C4 E4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:1.9%"></div></div><span class="pct">1.9%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:1.9%"></div></div><span class="pct">1.9%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound chord">B2 G3</span><span class="dur">dotted quarter · 3/2 beats</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">C#3 G3 B3 E4</span><span class="dur">9/4 beats</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">C3 E3 G3 C4</span><span class="dur">7/2 beats</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">E3 G3 C4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">Eb3 A3 C4 F#4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">G3</span><span class="dur">dotted quarter · 3/2 beats</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">G3 C4 E4 A4</span><span class="dur">5 beats</span></td><td><div class="bar"><div style="width:1.6%"></div></div><span class="pct">1.6%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">A3 C4 F4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">A3 C4 F4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">B2 C#4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">B2 F3 E4</span><span class="dur">whole · 4 beats</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">B2 F3 G3 C#4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">C3 F3 A3 C4</span><span class="dur">dotted quarter · 3/2 beats</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">D3 A3 C4 F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">Eb4 Ab4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">F3 A3 C4</span><span class="dur">dotted quarter · 3/2 beats</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">F3 A3 C4 E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">G3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">G3 C#4 Eb4 A4</span><span class="dur">13/4 beats</span></td><td><div class="bar"><div style="width:0.8%"></div></div><span class="pct">0.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">A2 D3</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">B2</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound chord">B2 E3</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">B4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">C#4</span><span class="dur">half · 2 beats</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">C3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound chord">C3 E3 G3 C4</span><span class="dur">7/4 beats</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">half · 2 beats</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">D3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F#3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">dotted quarter · 3/2 beats</span></td><td><div class="bar"><div style="width:0.4%"></div></div><span class="pct">0.4%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e4 1/4 note"><summary><span class="sound note">E4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 29×</span><span class="nnext">8 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:27.6%"></div></div><span class="pct">27.6%</span></td><td class="num">8</td></tr>
+<tr><td><span class="sound chord">C4 F4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:13.8%"></div></div><span class="pct">13.8%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:13.8%"></div></div><span class="pct">13.8%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:13.8%"></div></div><span class="pct">13.8%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">B2 F3 G3 D4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:10.3%"></div></div><span class="pct">10.3%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound chord">B2 F3 A3 D4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:6.9%"></div></div><span class="pct">6.9%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">D3 A3 C4 F4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:6.9%"></div></div><span class="pct">6.9%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:6.9%"></div></div><span class="pct">6.9%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="f#4 1/4 note"><summary><span class="sound note">F#4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 24×</span><span class="nnext">11 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:20.8%"></div></div><span class="pct">20.8%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:16.7%"></div></div><span class="pct">16.7%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">Ab2 D3 F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">D3 Ab3 C4 F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">Eb3 A3 B3 G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">Eb3 A3 C#4 G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">F3 B3 C#4 G4</span><span class="dur">19/4 beats</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">19/4 beats</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:4.2%"></div></div><span class="pct">4.2%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:4.2%"></div></div><span class="pct">4.2%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:4.2%"></div></div><span class="pct">4.2%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="ab4 1/4 note"><summary><span class="sound note">Ab4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 22×</span><span class="nnext">6 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:31.8%"></div></div><span class="pct">31.8%</span></td><td class="num">7</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:27.3%"></div></div><span class="pct">27.3%</span></td><td class="num">6</td></tr>
+<tr><td><span class="sound chord">A3 C4 F4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:18.2%"></div></div><span class="pct">18.2%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">F#3 C4 Eb4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:9.1%"></div></div><span class="pct">9.1%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:9.1%"></div></div><span class="pct">9.1%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f4 1/2 note"><summary><span class="sound note">F4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 22×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:95.5%"></div></div><span class="pct">95.5%</span></td><td class="num">21</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 1/2 rest"><summary><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 22×</span><span class="nnext">13 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:18.2%"></div></div><span class="pct">18.2%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">Ab4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:18.2%"></div></div><span class="pct">18.2%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:18.2%"></div></div><span class="pct">18.2%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Bb3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">half · 2 beats</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound chord">E3 A3</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Eb3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">G2</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:4.5%"></div></div><span class="pct">4.5%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="g4 1/2 note"><summary><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 20×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:95.0%"></div></div><span class="pct">95.0%</span></td><td class="num">19</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:5.0%"></div></div><span class="pct">5.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d4 1/4 note"><summary><span class="sound note">D4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 17×</span><span class="nnext">11 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound chord">E3 G3 C4 E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:23.5%"></div></div><span class="pct">23.5%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:17.6%"></div></div><span class="pct">17.6%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:11.8%"></div></div><span class="pct">11.8%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">quarter · 1 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Eb4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Eb4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e4 1/2 note"><summary><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 17×</span><span class="nnext">4 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:82.4%"></div></div><span class="pct">82.4%</span></td><td class="num">14</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:5.9%"></div></div><span class="pct">5.9%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a4 1/2 note"><summary><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 15×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:93.3%"></div></div><span class="pct">93.3%</span></td><td class="num">14</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:6.7%"></div></div><span class="pct">6.7%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a4 1/4 note"><summary><span class="sound note">A4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 12×</span><span class="nnext">4 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound chord">E3 G3 C4 G4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">B4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound chord">Eb3 A3 C4 Ab4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:16.7%"></div></div><span class="pct">16.7%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="eb4 1/4 note"><summary><span class="sound note">Eb4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 12×</span><span class="nnext">7 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">C#3 G3 Bb3 E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:16.7%"></div></div><span class="pct">16.7%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:16.7%"></div></div><span class="pct">16.7%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f4 1/4 note"><summary><span class="sound note">F4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 12×</span><span class="nnext">6 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:41.7%"></div></div><span class="pct">41.7%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Eb4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:8.3%"></div></div><span class="pct">8.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="g4 3/4 note"><summary><span class="sound note">G4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 12×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">12</td></tr>
+</table></details>
+<details class="row" data-search="b4 3/4 note"><summary><span class="sound note">B4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 11×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">11</td></tr>
+</table></details>
+<details class="row" data-search="g4 1/4 note"><summary><span class="sound note">G4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 11×</span><span class="nnext">5 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">Ab4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:36.4%"></div></div><span class="pct">36.4%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">G3 C#4 F#4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:36.4%"></div></div><span class="pct">36.4%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:9.1%"></div></div><span class="pct">9.1%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:9.1%"></div></div><span class="pct">9.1%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:9.1%"></div></div><span class="pct">9.1%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a4 3/4 note"><summary><span class="sound note">A4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 10×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">10</td></tr>
+</table></details>
+<details class="row" data-search="f4 3/4 note"><summary><span class="sound note">F4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 9×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">9</td></tr>
+</table></details>
+<details class="row" data-search="rest 5/4 rest"><summary><span class="sound rest">rest</span><span class="dur">5/4 beats</span><span class="count">seen 9×</span><span class="nnext">5 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound chord">A3 C4 F4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:22.2%"></div></div><span class="pct">22.2%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">A3 C4 F4 A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:22.2%"></div></div><span class="pct">22.2%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">C4 F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:22.2%"></div></div><span class="pct">22.2%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">D3 A3 C4 F4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:22.2%"></div></div><span class="pct">22.2%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:11.1%"></div></div><span class="pct">11.1%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a3 c4 f4 a4 1/2 chord"><summary><span class="sound chord">A3 C4 F4 A4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 8×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="bb4 1/4 note"><summary><span class="sound note">Bb4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 8×</span><span class="nnext">5 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">B4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">F3 B3 E4 B4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound chord">G3 D4 F4 B4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">Ab4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:12.5%"></div></div><span class="pct">12.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">B4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:12.5%"></div></div><span class="pct">12.5%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 3/4 rest"><summary><span class="sound rest">rest</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 8×</span><span class="nnext">4 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound chord">F3 A3 C4 E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:12.5%"></div></div><span class="pct">12.5%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:12.5%"></div></div><span class="pct">12.5%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c4 1/4 note"><summary><span class="sound note">C4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 7×</span><span class="nnext">4 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:42.9%"></div></div><span class="pct">42.9%</span></td><td class="num">3</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:28.6%"></div></div><span class="pct">28.6%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:14.3%"></div></div><span class="pct">14.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:14.3%"></div></div><span class="pct">14.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d4 3/4 note"><summary><span class="sound note">D4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 7×</span><span class="nnext">3 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:71.4%"></div></div><span class="pct">71.4%</span></td><td class="num">5</td></tr>
+<tr><td><span class="sound note">B3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:14.3%"></div></div><span class="pct">14.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">7/4 beats</span></td><td><div class="bar"><div style="width:14.3%"></div></div><span class="pct">14.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e4 3/4 note"><summary><span class="sound note">E4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 7×</span><span class="nnext">3 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:57.1%"></div></div><span class="pct">57.1%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:28.6%"></div></div><span class="pct">28.6%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">13/4 beats</span></td><td><div class="bar"><div style="width:14.3%"></div></div><span class="pct">14.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a3 1/2 note"><summary><span class="sound note">A3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 5×</span><span class="nnext">4 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:40.0%"></div></div><span class="pct">40.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">Bb3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:20.0%"></div></div><span class="pct">20.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">C#4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:20.0%"></div></div><span class="pct">20.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:20.0%"></div></div><span class="pct">20.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e3 bb3 c#4 g4 1/2 chord"><summary><span class="sound chord">E3 Bb3 C#4 G4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 5×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">5</td></tr>
+</table></details>
+<details class="row" data-search="f#4 3/4 note"><summary><span class="sound note">F#4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 5×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:80.0%"></div></div><span class="pct">80.0%</span></td><td class="num">4</td></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:20.0%"></div></div><span class="pct">20.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f3 c4 e4 a4 1/2 chord"><summary><span class="sound chord">F3 C4 E4 A4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 5×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">5</td></tr>
+</table></details>
+<details class="row" data-search="a3 c4 f4 1/4 chord"><summary><span class="sound chord">A3 C4 F4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 4×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="ab4 1/2 note"><summary><span class="sound note">Ab4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="b2 g3 3/2 chord"><summary><span class="sound chord">B2 G3</span><span class="dur">dotted quarter · 3/2 beats</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="c#3 g3 b3 e4 9/4 chord"><summary><span class="sound chord">C#3 G3 B3 E4</span><span class="dur">9/4 beats</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="c3 e3 g3 c4 7/2 chord"><summary><span class="sound chord">C3 E3 G3 C4</span><span class="dur">7/2 beats</span><span class="count">seen 4×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">19/4 beats</span></td><td><div class="bar"><div style="width:66.7%"></div></div><span class="pct">66.7%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">279/4 beats</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c4 3/4 note"><summary><span class="sound note">C4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">3 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">quarter · 1 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Eb4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:25.0%"></div></div><span class="pct">25.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c4 f4 3/4 chord"><summary><span class="sound chord">C4 F4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="d3 a3 c4 f4 1/2 chord"><summary><span class="sound chord">D3 A3 C4 F4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="e3 g3 c4 1/4 chord"><summary><span class="sound chord">E3 G3 C4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">G4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="e3 g3 c4 e4 3/4 chord"><summary><span class="sound chord">E3 G3 C4 E4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="e3 g3 c4 g4 3/4 chord"><summary><span class="sound chord">E3 G3 C4 G4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="eb3 a3 c4 f#4 3/4 chord"><summary><span class="sound chord">Eb3 A3 C4 F#4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="eb4 ab4 3/4 chord"><summary><span class="sound chord">Eb4 Ab4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="f3 a3 c4 e4 3/4 chord"><summary><span class="sound chord">F3 A3 C4 E4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="g3 3/2 note"><summary><span class="sound note">G3</span><span class="dur">dotted quarter · 3/2 beats</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="g3 c#4 f#4 a4 1/2 chord"><summary><span class="sound chord">G3 C#4 F#4 A4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="g3 c4 e4 a4 5 chord"><summary><span class="sound chord">G3 C4 E4 A4</span><span class="dur">5 beats</span><span class="count">seen 4×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">4</td></tr>
+</table></details>
+<details class="row" data-search="b2 f3 g3 d4 1/2 chord"><summary><span class="sound chord">B2 F3 G3 D4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 3×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">3</td></tr>
+</table></details>
+<details class="row" data-search="b3 1/4 note"><summary><span class="sound note">B3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 3×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:66.7%"></div></div><span class="pct">66.7%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d4 1/2 note"><summary><span class="sound note">D4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 3×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:66.7%"></div></div><span class="pct">66.7%</span></td><td class="num">2</td></tr>
+<tr><td><span class="sound note">C4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e3 1/4 note"><summary><span class="sound note">E3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 3×</span><span class="nnext">3 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">C#3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">F3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:33.3%"></div></div><span class="pct">33.3%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f3 b3 e4 b4 1/2 chord"><summary><span class="sound chord">F3 B3 E4 B4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 3×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">3</td></tr>
+</table></details>
+<details class="row" data-search="ab2 d3 f4 1/2 chord"><summary><span class="sound chord">Ab2 D3 F4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b2 c#4 3/4 chord"><summary><span class="sound chord">B2 C#4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b2 f3 a3 d4 1/2 chord"><summary><span class="sound chord">B2 F3 A3 D4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b2 f3 e4 4 chord"><summary><span class="sound chord">B2 F3 E4</span><span class="dur">whole · 4 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound chord">E3 G3 C4 E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b2 f3 g3 c#4 3/4 chord"><summary><span class="sound chord">B2 F3 G3 C#4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b3 1/2 note"><summary><span class="sound note">B3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="b3 3/4 note"><summary><span class="sound note">B3</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 2×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="b4 1/4 note"><summary><span class="sound note">B4</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 2×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">Bb4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="bb3 1/4 note"><summary><span class="sound note">Bb3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="c#3 g3 bb3 e4 1/2 chord"><summary><span class="sound chord">C#3 G3 Bb3 E4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="c3 f3 a3 c4 3/2 chord"><summary><span class="sound chord">C3 F3 A3 C4</span><span class="dur">dotted quarter · 3/2 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="c4 1/2 note"><summary><span class="sound note">C4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="c4 f4 1/2 chord"><summary><span class="sound chord">C4 F4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="d3 a3 c4 f4 3/4 chord"><summary><span class="sound chord">D3 A3 C4 F4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="d3 ab3 c4 f4 1/2 chord"><summary><span class="sound chord">D3 Ab3 C4 F4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="e3 g3 c4 e4 1/2 chord"><summary><span class="sound chord">E3 G3 C4 E4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="eb3 a3 b3 g4 1/2 chord"><summary><span class="sound chord">Eb3 A3 B3 G4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="eb3 a3 c#4 g4 1/2 chord"><summary><span class="sound chord">Eb3 A3 C#4 G4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="eb3 a3 c4 ab4 1/2 chord"><summary><span class="sound chord">Eb3 A3 C4 Ab4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="f#3 c4 eb4 a4 1/2 chord"><summary><span class="sound chord">F#3 C4 Eb4 A4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="f#4 1/2 note"><summary><span class="sound note">F#4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">quarter · 1 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f3 1/4 note"><summary><span class="sound note">F3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 2×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">E3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f3 a3 c4 3/2 chord"><summary><span class="sound chord">F3 A3 C4</span><span class="dur">dotted quarter · 3/2 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="f3 b3 c#4 g4 19/4 chord"><summary><span class="sound chord">F3 B3 C#4 G4</span><span class="dur">19/4 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="g3 1/4 note"><summary><span class="sound note">G3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="g3 c#4 eb4 a4 13/4 chord"><summary><span class="sound chord">G3 C#4 Eb4 A4</span><span class="dur">13/4 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="g3 d4 f4 b4 1/2 chord"><summary><span class="sound chord">G3 D4 F4 B4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="g4 19/4 note"><summary><span class="sound note">G4</span><span class="dur">19/4 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="rest 1 rest"><summary><span class="sound rest">rest</span><span class="dur">quarter · 1 beat</span><span class="count">seen 2×</span><span class="nnext">2 next states</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:50.0%"></div></div><span class="pct">50.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 19/4 rest"><summary><span class="sound rest">rest</span><span class="dur">19/4 beats</span><span class="count">seen 2×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound chord">Eb4 Ab4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">2</td></tr>
+</table></details>
+<details class="row" data-search="a2 5/4 note"><summary><span class="sound note">A2</span><span class="dur">5/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a2 d3 3/4 chord"><summary><span class="sound chord">A2 D3</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a3 1 note"><summary><span class="sound note">A3</span><span class="dur">quarter · 1 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">9/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a3 1/4 note"><summary><span class="sound note">A3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a3 3/4 note"><summary><span class="sound note">A3</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="a4 7/4 note"><summary><span class="sound note">A4</span><span class="dur">7/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="ab3 1/2 note"><summary><span class="sound note">Ab3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="b2 1/2 note"><summary><span class="sound note">B2</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="b2 1/4 note"><summary><span class="sound note">B2</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A2</span><span class="dur">5/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="b2 e3 3/4 chord"><summary><span class="sound chord">B2 E3</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="b3 1 note"><summary><span class="sound note">B3</span><span class="dur">quarter · 1 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">dotted 8th · 3/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="bb3 1/2 note"><summary><span class="sound note">Bb3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">Ab3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c#3 1/4 note"><summary><span class="sound note">C#3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">D3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c#4 1/2 note"><summary><span class="sound note">C#4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c#4 2 note"><summary><span class="sound note">C#4</span><span class="dur">half · 2 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A4</span><span class="dur">7/4 beats</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c3 1/2 note"><summary><span class="sound note">C3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c3 e3 g3 c4 7/4 chord"><summary><span class="sound chord">C3 E3 G3 C4</span><span class="dur">7/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="c4 2 note"><summary><span class="sound note">C4</span><span class="dur">half · 2 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">quarter · 1 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d3 1/2 note"><summary><span class="sound note">D3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d3 1/4 note"><summary><span class="sound note">D3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">B2</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="d4 2 note"><summary><span class="sound note">D4</span><span class="dur">half · 2 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e3 1/2 note"><summary><span class="sound note">E3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e3 a3 3/4 chord"><summary><span class="sound chord">E3 A3</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="e4 5/4 note"><summary><span class="sound note">E4</span><span class="dur">5/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="eb3 1/4 note"><summary><span class="sound note">Eb3</span><span class="dur">16th · 1/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="eb4 1/2 note"><summary><span class="sound note">Eb4</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="eb4 3/4 note"><summary><span class="sound note">Eb4</span><span class="dur">dotted 8th · 3/4 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">F#4</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f#3 1/2 note"><summary><span class="sound note">F#3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">Bb3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="f3 1/2 note"><summary><span class="sound note">F3</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="g2 1/2 note"><summary><span class="sound note">G2</span><span class="dur">8th · 1/2 beat</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="g4 3/2 note"><summary><span class="sound note">G4</span><span class="dur">dotted quarter · 3/2 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound rest">rest</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 13/4 rest"><summary><span class="sound rest">rest</span><span class="dur">13/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">D4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 279/4 rest"><summary><span class="sound rest">rest</span><span class="dur">279/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">A3</span><span class="dur">8th · 1/2 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 7/4 rest"><summary><span class="sound rest">rest</span><span class="dur">7/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">Ab4</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+<details class="row" data-search="rest 9/4 rest"><summary><span class="sound rest">rest</span><span class="dur">9/4 beats</span><span class="count">seen 1×</span><span class="nnext">1 next state</span></summary>
+<table><tr><th>Next state</th><th>Probability</th><th>Count</th></tr>
+<tr><td><span class="sound note">E3</span><span class="dur">16th · 1/4 beat</span></td><td><div class="bar"><div style="width:100.0%"></div></div><span class="pct">100.0%</span></td><td class="num">1</td></tr>
+</table></details>
+</section>
+</main><script>
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('details.row').forEach(d => {
+    d.style.display = !q || d.dataset.search.includes(q) ? '' : 'none';
+  });
+});
+</script></body></html>

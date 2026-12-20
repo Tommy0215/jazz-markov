@@ -4,11 +4,15 @@ State = (sound, duration):
   sound    -- a single note ('C4'), a chord ('C4.E4.G4', low to high) or 'rest'
   duration -- length in quarter notes (beats), e.g. 0.5 or 1/3
 """
+import json
 from fractions import Fraction
+from pathlib import Path
 
 import mido
 import numpy as np
 from music21 import converter, pitch
+
+from parser import transcribe_midi
 
 
 def _sound(element):
@@ -88,12 +92,20 @@ def _midi_numbers(sound):
     return [pitch.Pitch(name[0] + name[1:].replace('b', '-')).midi for name in sound.split('.')]
 
 
-def save_midi(sequences, output_file, tempo_bpm=120, velocity=80, ticks_per_beat=480):
-    """Write state sequences to a MIDI file, one track per sequence, all starting together."""
+def save_midi(sequences, output_file, tempo_bpm=120, velocity=80, ticks_per_beat=480,
+              track_names=None, output_json=True):
+    """Write state sequences to a MIDI file, one track per sequence, all starting together.
+
+    With output_json=True (default) the saved MIDI is read back and transcribed to a
+    JSON file of sound objects next to it (generated.mid -> generated.json); pass a
+    path instead of True to choose the name. See parser.transcribe_midi.
+    """
     mid = mido.MidiFile(ticks_per_beat=ticks_per_beat)
     for track_number, sequence in enumerate(sequences):
         track = mido.MidiTrack()
         mid.tracks.append(track)
+        if track_names:
+            track.append(mido.MetaMessage('track_name', name=track_names[track_number], time=0))
         if track_number == 0:
             track.append(mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(tempo_bpm), time=0))
         wait = 0  # ticks of silence to put before the next event
@@ -109,4 +121,8 @@ def save_midi(sequences, output_file, tempo_bpm=120, velocity=80, ticks_per_beat
                 track.append(mido.Message('note_off', note=n, velocity=0, time=ticks if k == 0 else 0))
             wait = 0
     mid.save(output_file)
+    if output_json:
+        json_file = output_json if isinstance(output_json, str) else str(Path(output_file).with_suffix('.json'))
+        with open(json_file, 'w') as f:
+            json.dump(transcribe_midi(output_file), f, indent=2)
     return output_file

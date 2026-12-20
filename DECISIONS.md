@@ -1,7 +1,5 @@
 # Decisions
-This file logs all the decisions made during the course of working on this project. The reasons/explanations are provided.
-
-The sub-primary goal of this project is for myself to understand the musicalities of jazz pieces. Hence, my decisions are made around this goal.
+This file logs all the decisions made during the course of working on this project. The reasons/explanations/limitations are also cited.
 
 ### Using Markov model for this project
 Although there are many other models that are suitable for music generations (e.g. transformers), for understading the musicalities of jazz pieces, this model gives an intuitive insights (parameters).
@@ -23,9 +21,11 @@ Although there are many other models that are suitable for music generations (e.
 
 ### remove the start tick
 - the tick is effectively a continuous variable here, hence not useful in identifying the note object
+- we just care about the order in which the notes are played
 
-### train the markov chain model
-- Only an experimentally, too see whether my code works
-
+### build separate models for treble and bass clef
+- Improvement(?) over the attempt on the paper, which allows 2 hands to be played at the same time
+- Treble/bass cleffs are divided at the middle C (C4), which is how the cleffs are defined. However, it is not always the case that left hand plays below C4 and right hand plays above C4.
+- This also assumes that the 2 sound objects (in treble and bass cleff) are independent. The chords do not necessearily match the melody, hence creating a cacophony.
 
 

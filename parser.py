@@ -1,5 +1,7 @@
+from fractions import Fraction
+
 import mido
-from music21 import clef, key, meter, note, stream
+from music21 import chord, clef, key, meter, note, stream
 
 DRUM_CHANNEL = 9  # General MIDI percussion channel (channel 10, 0-indexed)
 
@@ -9,7 +11,11 @@ def extract_notes(midi_file, include_drums=False):
 
     Each note: pitch (MIDI number), name (e.g. 'C4'), start_tick and duration_tick.
     """
-    mid = mido.MidiFile(midi_file)
+    return extract_notes_from(mido.MidiFile(midi_file), include_drums)
+
+
+def extract_notes_from(mid, include_drums=False):
+    """Same as extract_notes, for an already-loaded mido.MidiFile."""
     notes = []
 
     for track in mid.tracks:
@@ -121,12 +127,18 @@ SPLIT_PITCH = 60  # middle C and above -> treble staff, below -> bass staff
 
 
 def notes_to_musicxml(notes, ticks_per_beat, output_xml, time_signature='4/4',
-                      key_signature='C', quantize=(4, 3)):
+                      key_signature='C', grid=4):
     """Write notes as a piano grand-staff MusicXML score.
 
-    Sheet music needs note values, not ticks, so onsets and durations are
-    converted to quarter notes and snapped to a grid: quantize=(4, 3) allows
-    16th notes and 8th-note triplets. Notes sounding together on a staff become chords.
+    Sheet music needs note values, not ticks, so onsets and ends are snapped to a
+    grid of 1/grid beats: grid=4 means 16th notes (no triplets).
+
+    Chords follow the "starts together" rule (as in a hand-engraved score, where
+    <chord/> marks notes that start with the previous one):
+      - on each staff, notes starting on the same grid position form one sound;
+      - each staff is a single line of sounds, one at a time: a sound lasts as long
+        as its longest note but is cut off where the next sound starts;
+      - a gap before the next sound is written as a rest.
     """
     score = stream.Score()
     staves = [
@@ -138,18 +150,46 @@ def notes_to_musicxml(notes, ticks_per_beat, output_xml, time_signature='4/4',
         part.insert(0, staff_clef)
         part.insert(0, meter.TimeSignature(time_signature))
         part.insert(0, key.Key(key_signature))
-        for n in staff_notes:
-            m21_note = note.Note(n['name'].replace('b', '-'))  # music21 writes flats as '-'
-            m21_note.quarterLength = n['duration_tick'] / ticks_per_beat
-            part.insert(n['start_tick'] / ticks_per_beat, m21_note)
-        part.quantize(quantize, processOffsets=True, processDurations=True, inPlace=True)
-        # Very short notes can quantize to zero length; give them the smallest grid value
-        for m21_note in part.recurse().notes:
-            if m21_note.quarterLength == 0:
-                m21_note.quarterLength = 1 / max(quantize)
-        score.insert(0, part.chordify())
+        sounds = group_by_onset(staff_notes, ticks_per_beat, grid)
+        position = 0  # in grid steps
+        for onset, length, names in sounds:
+            if onset > position:
+                part.insert(Fraction(position, grid), note.Rest(quarterLength=Fraction(onset - position, grid)))
+            pitches = [name.replace('b', '-') for name in names]  # music21 writes flats as '-'
+            element = note.Note(pitches[0]) if len(pitches) == 1 else chord.Chord(pitches)
+            element.quarterLength = Fraction(length, grid)
+            part.insert(Fraction(onset, grid), element)
+            position = onset + length
+        score.insert(0, part)
     score.write('musicxml', fp=output_xml)
     return output_xml
+
+
+def group_by_onset(notes, ticks_per_beat, grid=4):
+    """Group notes that start on the same grid position into sounds.
+
+    Returns a list of (onset, length, names) in grid steps, in time order, with no
+    overlaps: length = longest note in the group (at least one step), cut off at
+    the next sound's onset. names are sorted low to high, duplicates removed.
+    """
+    step = ticks_per_beat / grid
+    groups = {}
+    for n in notes:
+        onset = round(n['start_tick'] / step)
+        end = max(onset + 1, round((n['start_tick'] + n['duration_tick']) / step))
+        group = groups.setdefault(onset, {'end': end, 'pitches': {}})
+        group['end'] = max(group['end'], end)
+        group['pitches'][n['pitch']] = n['name']
+
+    onsets = sorted(groups)
+    sounds = []
+    for k, onset in enumerate(onsets):
+        end = groups[onset]['end']
+        if k + 1 < len(onsets):
+            end = min(end, onsets[k + 1])
+        pitches = groups[onset]['pitches']
+        sounds.append((onset, end - onset, [pitches[p] for p in sorted(pitches)]))
+    return sounds
 
 
 def process_midi(midi_file, output_xml=None, include_drums=False, to_c=True):
@@ -169,3 +209,50 @@ def process_midi(midi_file, output_xml=None, include_drums=False, to_c=True):
         notes_to_musicxml(notes, ticks_per_beat, output_xml, time_signature,
                           key_signature or 'C')
     return [{k: v for k, v in n.items() if k != 'start_tick'} for n in notes]
+
+
+def transcribe_midi(midi_file, include_drums=False):
+    """Read a MIDI file back as sound objects, one list per track.
+
+    Notes in a track that start on the same tick form one sound (a chord);
+    a gap before the next sound becomes a rest. Durations are in beats
+    (quarter notes) as fraction strings, e.g. '1/2', '1/3'.
+    Returns {'ticks_per_beat': ..., 'tracks': [{'name': ..., 'sounds': [...]}, ...]}.
+    Each sound: {'sound': 'C4.E4' | 'rest', 'names': [...], 'pitches': [...], 'duration': '1/2'}.
+    """
+    mid = mido.MidiFile(midi_file)
+    tpb = mid.ticks_per_beat
+
+    def beats(ticks):
+        return str(Fraction(ticks, tpb))
+
+    tracks = []
+    for track_number, track in enumerate(mid.tracks):
+        name = next((m.name for m in track if m.type == 'track_name'), f'track{track_number}')
+        # Reuse extract_notes' pairing logic on this single track
+        single = mido.MidiFile(ticks_per_beat=tpb)
+        single.tracks.append(track)
+        notes = extract_notes_from(single, include_drums)
+        if not notes:
+            continue
+
+        groups = {}
+        for n in notes:
+            groups.setdefault(n['start_tick'], []).append(n)
+
+        sounds, end_so_far = [], None
+        for start in sorted(groups):
+            group = sorted(groups[start], key=lambda n: n['pitch'])
+            if end_so_far is not None and start > end_so_far:
+                sounds.append({'sound': 'rest', 'names': [], 'pitches': [],
+                               'duration': beats(start - end_so_far)})
+            length = max(n['duration_tick'] for n in group)
+            sounds.append({
+                'sound': '.'.join(n['name'] for n in group),
+                'names': [n['name'] for n in group],
+                'pitches': [n['pitch'] for n in group],
+                'duration': beats(length),
+            })
+            end_so_far = max(end_so_far or 0, start + length)
+        tracks.append({'name': name, 'sounds': sounds})
+    return {'ticks_per_beat': tpb, 'tracks': tracks}
